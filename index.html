@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f8f4">
+  <title>Verdant — Web3 Engineering OS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" aria-label="Verdant home">
+      <span class="brand-mark"><span></span><span></span><span></span></span>
+      <span class="brand-copy"><strong>VERDANT<span>_</span></strong><small>WEB3 ENGINEERING OS</small></span>
+    </a>
+    <div class="workspace-label">WORKSPACE</div>
+    <nav class="primary-nav" aria-label="Main navigation">
+      <button class="nav-link active" data-view="overview"><span class="nav-icon">◫</span> Overview <kbd>01</kbd></button>
+      <button class="nav-link" data-view="curriculum"><span class="nav-icon">▤</span> Curriculum <kbd>13</kbd></button>
+      <button class="nav-link" data-view="build"><span class="nav-icon">⌘</span> Build studio</button>
+      <button class="nav-link" data-view="progress"><span class="nav-icon">◷</span> Progress report</button>
+    </nav>
+    <div class="sidebar-divider"></div>
+    <div class="workspace-label">LEARNING PHASES</div>
+    <button class="phase-link" data-phase="foundation"><i class="phase-dot dot-sage"></i><span><b>01 / Foundations</b><small>Understand the chain</small></span></button>
+    <button class="phase-link" data-phase="contracts"><i class="phase-dot dot-emerald"></i><span><b>02 / Contract craft</b><small>Write & test Solidity</small></span></button>
+    <button class="phase-link" data-phase="advanced"><i class="phase-dot dot-olive"></i><span><b>03 / Advanced EVM</b><small>Sign, call & upgrade</small></span></button>
+    <div class="sidebar-spacer"></div>
+    <div class="sidebar-note">
+      <div class="note-orbit">✳</div>
+      <span class="eyebrow">YOUR ENGINEERING PATH</span>
+      <h3>Understand deeply.<br>Build deliberately.</h3>
+      <p>Small, verified steps create strong engineers.</p>
+      <button id="resumeLearning" class="note-button">Resume learning <span>↗</span></button>
+    </div>
+    <div class="sidebar-footer"><span class="online-dot"></span> YOUR WORKSPACE IS SAVED LOCALLY</div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumbCurrent">Overview</strong></div>
+      </div>
+      <div class="topbar-right">
+        <div class="local-save"><span class="save-indicator"></span> All changes saved</div>
+        <button class="top-icon" id="helpButton" aria-label="Help">?</button>
+        <div class="user-chip"><span class="user-avatar">W3</span><span>My learning space</span><span class="chip-caret">⌄</span></div>
+      </div>
+    </header>
+
+    <section class="view active-view" id="overviewView">
+      <div class="welcome-row">
+        <div>
+          <div class="overline"><span class="overline-line"></span> THE BLOCKCHAIN ENGINEERING TRACK</div>
+          <h1>Build beyond<br><em>the basics.</em></h1>
+          <p class="hero-description">A structured path from blockchain fundamentals to advanced smart contract architecture. Learn the why, build the how, and verify every result.</p>
+          <div class="hero-actions">
+            <button class="button button-dark" id="exploreCurriculum">Explore curriculum <span>↗</span></button>
+            <span class="micro-copy">13 assignments <i></i> 3 learning phases</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-ring ring-one"></div><div class="art-ring ring-two"></div><div class="art-ring ring-three"></div>
+          <div class="art-core"><span>V</span><small>WEB3</small></div>
+          <div class="art-label label-top">DECENTRALIZED <b>↗</b></div>
+          <div class="art-label label-bottom"><b>01—13</b> ENGINEERING PATH</div>
+          <div class="art-spark spark-one">✳</div><div class="art-spark spark-two">·</div>
+        </div>
+      </div>
+
+      <div class="metrics-grid">
+        <article class="metric-card metric-primary"><div class="metric-top"><span>CURRICULUM</span><span class="metric-symbol">↗</span></div><strong>13</strong><p>Structured assignments</p><div class="metric-bottom"><span>01</span><span class="metric-rule"></span><span>13</span></div></article>
+        <article class="metric-card"><div class="metric-top"><span>COMPLETED</span><span class="metric-symbol">✓</span></div><strong id="completedMetric">0</strong><p>Assignments finished</p><div class="metric-caption">Your verified milestones</div></article>
+        <article class="metric-card"><div class="metric-top"><span>IN PROGRESS</span><span class="metric-symbol">◷</span></div><strong id="activeMetric">0</strong><p>Assignments started</p><div class="metric-caption">Work currently underway</div></article>
+        <article class="metric-card"><div class="metric-top"><span>REMAINING</span><span class="metric-symbol">◎</span></div><strong id="remainingMetric">13</strong><p>Still ahead of you</p><div class="metric-caption">One step at a time</div></article>
+      </div>
+
+      <div class="dashboard-grid">
+        <section class="panel journey-panel">
+          <div class="panel-heading"><div><span class="eyebrow">YOUR JOURNEY</span><h2>Learning trajectory</h2></div><span class="subtle-tag">LIVE PROGRESS</span></div>
+          <div class="journey-summary"><div><strong id="progressPercent">0%</strong><span>overall completion</span></div><div class="journey-count"><b id="progressCount">0 / 13</b><small>assignments</small></div></div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="phase-progress-list" id="phaseProgress"></div>
+        </section>
+        <section class="panel next-panel">
+          <div class="panel-heading"><div><span class="eyebrow">PICK UP WHERE YOU LEFT OFF</span><h2>Next milestone</h2></div><span class="next-arrow">↗</span></div>
+          <div class="next-number" id="nextNumber">01</div>
+          <h3 id="nextTitle">Understanding Blockchain Fundamentals</h3>
+          <p id="nextDescription">Start with the core ideas behind distributed networks.</p>
+          <div class="next-meta"><span id="nextType">FOUNDATION</span><span>EST. 45–60 MIN</span></div>
+          <button class="button button-green button-full" id="openNext">Open assignment <span>→</span></button>
+        </section>
+      </div>
+
+      <div class="section-title-row"><div><span class="eyebrow">THE ROADMAP</span><h2>Explore your assignments</h2><p>Every task has a clear outcome. No guesswork, no filler.</p></div><button class="text-button" id="viewAll">View full curriculum <span>↗</span></button></div>
+      <div class="assignment-preview" id="previewGrid"></div>
+    </section>
+
+    <section class="view" id="curriculumView">
+      <div class="page-heading"><div><span class="overline"><span class="overline-line"></span> THE COMPLETE ROADMAP</span><h1>Curriculum<span class="heading-period">.</span></h1><p>Thirteen assignments, arranged in a progression from fundamentals to advanced EVM patterns.</p></div><div class="page-counter"><strong>13</strong><span>ASSIGNMENTS</span></div></div>
+      <div class="filter-bar">
+        <label class="search-field"><span>⌕</span><input id="searchInput" type="search" placeholder="Search topic, standard or concept…"></label>
+        <div class="filter-buttons"><button class="filter-button selected" data-filter="all">All</button><button class="filter-button" data-filter="practical">Build</button><button class="filter-button" data-filter="theory">Learn</button><button class="filter-button" data-filter="tools">Tools</button><button class="filter-button" data-filter="completed">Completed</button></div>
+      </div>
+      <div id="curriculumList"></div>
+    </section>
+
+    <section class="view" id="buildView">
+      <div class="page-heading"><div><span class="overline"><span class="overline-line"></span> HANDS-ON WORKSPACE</span><h1>Build studio<span class="heading-period">.</span></h1><p>A focused view of the contracts and protocol implementations you will create.</p></div><div class="page-counter"><strong id="buildCount">9</strong><span>BUILD MODULES</span></div></div>
+      <div class="studio-banner"><div class="studio-icon">⌘</div><div><span class="eyebrow">ENGINEERING PRINCIPLE</span><h2>Don't just make it compile.<br><em>Prove that it works.</em></h2><p>Each build module includes implementation tasks, test expectations and a submission target.</p></div></div>
+      <div class="studio-grid" id="studioGrid"></div>
+    </section>
+
+    <section class="view" id="progressView">
+      <div class="page-heading"><div><span class="overline"><span class="overline-line"></span> YOUR LEARNING DATA</span><h1>Progress report<span class="heading-period">.</span></h1><p>A clear picture of what you have completed and what remains.</p></div></div>
+      <div class="report-overview"><div class="report-score"><span class="eyebrow">OVERALL COMPLETION</span><strong id="reportPercent">0%</strong><p id="reportMessage">Your engineering journey starts here.</p></div><div class="report-bars" id="reportBars"></div></div>
+      <div class="panel report-table"><div class="panel-heading"><div><span class="eyebrow">ASSIGNMENT STATUS</span><h2>Milestone register</h2></div><button class="text-button" id="exportProgress">Export progress ↗</button></div><div id="statusTable"></div></div>
+      <div class="reset-row"><div><strong>Need a fresh start?</strong><p>Reset your local checklist progress. This cannot be undone.</p></div><button class="button button-outline" id="resetProgress">Reset progress</button></div>
+    </section>
+  </main>
+</div>
+
+<div class="modal-overlay" id="assignmentModal" aria-hidden="true">
+  <article class="assignment-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <header class="modal-top"><div><span class="eyebrow" id="modalEyebrow">ASSIGNMENT 01 / FOUNDATION</span><div class="modal-index" id="modalIndex">01</div></div><button class="modal-close" id="closeModal" aria-label="Close dialog">×</button></header>
+    <div class="modal-title-block"><h2 id="modalTitle">Assignment title</h2><p id="modalDescription"></p><div class="modal-tags" id="modalTags"></div></div>
+    <nav class="modal-tabs"><button class="modal-tab active" data-tab="learn">01 <span>Understand</span></button><button class="modal-tab" data-tab="build">02 <span>Build / Do</span></button><button class="modal-tab" data-tab="test">03 <span>Verify</span></button><button class="modal-tab" data-tab="submit">04 <span>Submit</span></button></nav>
+    <div class="modal-body">
+      <section class="tab-content active" id="learnTab"><div class="tab-intro"><span class="eyebrow">CONCEPTUAL FOUNDATION</span><h3>Understand the moving parts.</h3><p>Mark each concept once you can explain it in your own words.</p></div><div class="checklist" id="learnChecklist"></div></section>
+      <section class="tab-content" id="buildTab"><div class="tab-intro"><span class="eyebrow">IMPLEMENTATION WORK</span><h3>Turn the idea into something real.</h3><p>Work through the practical steps. For theory tasks, complete the learning activities instead.</p></div><div class="checklist" id="buildChecklist"></div></section>
+      <section class="tab-content" id="testTab"><div class="tab-intro"><span class="eyebrow">QUALITY GATE</span><h3>Verify before you call it done.</h3><p>Testing is part of development, not an optional extra.</p></div><div class="checklist" id="testChecklist"></div></section>
+      <section class="tab-content" id="submitTab"><div class="tab-intro"><span class="eyebrow">EXPECTED OUTCOME</span><h3>What you should be able to show.</h3><p>Your submission should demonstrate understanding, not just copied code.</p></div><div class="submission-card"><span class="submission-icon">↗</span><div><strong>Final deliverable</strong><p id="deliverableText"></p></div></div><div class="completion-callout"><span>✓</span><div><strong>Ready to mark this milestone?</strong><p>Only mark complete when you have reviewed the required work and can explain the result.</p></div></div></section>
+    </div>
+    <footer class="modal-footer"><div class="task-progress"><div class="mini-progress"><span id="modalProgressFill"></span></div><span id="modalProgressText">0 / 0 tasks completed</span></div><div class="modal-controls"><button class="button button-quiet" id="prevTab">← Previous</button><button class="button button-green" id="nextTab">Continue →</button><button class="button button-dark hidden" id="markComplete">Mark complete ✓</button></div></footer>
+  </article>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
